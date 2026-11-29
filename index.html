@@ -46,7 +46,7 @@ const products=[
 {id:4,n:"Pamuklu Basic Tişört",c:"Giyim",p:399,d:"Rahat kesim, zamansız stil.",i:"👕"},
 {id:5,n:"Dekoratif Vazo",c:"Ev & Yaşam",p:529,d:"Yaşam alanları için modern görünüm.",i:"🏺"},
 {id:6,n:"Klasik Kol Saati",c:"Aksesuar",p:1599,d:"Sade çizgilerle günlük şıklık.",i:"⌚"},
-{id:7,n:"Spor Matara",c:"Spor",p:279,d:"Günlük hareket ve spor için.",i:"🧴"},
+{id:7,n:"Araç Yedek Parça",c:"Otomotiv Yedek Parça",p:279,d:"Farklı marka ve modellere uygun otomotiv yedek parça seçenekleri.",i:"🚘"},
 {id:8,n:"Bluetooth Hoparlör",c:"Elektronik",p:999,d:"Kompakt taşınabilir tasarım.",i:"🔊"}];
 let cart={},cat="Tümü";const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:0}).format(n);
 function render(){let cats=["Tümü",...new Set(products.map(x=>x.c))];document.getElementById("filters").innerHTML=cats.map(x=>`<button class="filter ${x===cat?'active':''}" onclick="cat=${JSON.stringify(x)};render()">${x}</button>`).join("");document.getElementById("products").innerHTML=products.filter(x=>cat==="Tümü"||x.c===cat).map(x=>`<article class="product"><div class="photo">${x.i}</div><div class="info"><div class="category">${x.c}</div><h3>${x.n}</h3><div class="desc">${x.d}</div><div class="price">${money(x.p)}</div><button class="add" onclick="add(${x.id})">SEPETE EKLE +</button></div></article>`).join("");document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
